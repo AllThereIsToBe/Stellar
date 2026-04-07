@@ -1,0 +1,25 @@
+{
+  "name": "@stellar/server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/index.ts",
+    "start": "node src/index.ts"
+  },
+  "dependencies": {
+    "@stellar/core": "*",
+    "@stellar/db": "*",
+    "@stellar/ai": "*",
+    "@hono/node-server": "^1.14.0",
+    "hono": "^4.7.0",
+    "better-sqlite3": "^12.8.0",
+    "zod": "^3.25.0",
+    "pdfjs-dist": "^5.4.0",
+    "node-ical": "^0.20.1"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.0",
+    "typescript": "^5.8.0"
+  }
+}

@@ -1,0 +1,174 @@
+@import "tailwindcss";
+
+/* ── Stellar Design Tokens ───────────────────────────── */
+
+:root {
+  /* Spacing & Shape */
+  --radius: 0.75rem;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+/* ── Stellar Dark Theme (Default) ────────────────────── */
+
+.dark, [data-theme="stellar-dark"] {
+  --background: 240 15% 7%;
+  --foreground: 220 20% 92%;
+  --card: 240 12% 10%;
+  --card-foreground: 220 20% 92%;
+  --popover: 240 12% 10%;
+  --popover-foreground: 220 20% 92%;
+  --primary: 245 80% 67%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 240 10% 16%;
+  --secondary-foreground: 220 20% 92%;
+  --muted: 240 10% 16%;
+  --muted-foreground: 240 8% 55%;
+  --accent: 280 70% 60%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 72% 60%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 240 10% 18%;
+  --input: 240 10% 18%;
+  --ring: 245 80% 67%;
+  --success: 160 60% 45%;
+  --warning: 35 90% 55%;
+  --chart-1: 245 80% 67%;
+  --chart-2: 280 70% 60%;
+  --chart-3: 200 80% 55%;
+  --chart-4: 160 60% 45%;
+  --chart-5: 35 90% 55%;
+  --sidebar: 240 15% 8%;
+  --sidebar-foreground: 220 20% 75%;
+  --sidebar-active: 245 80% 67%;
+}
+
+/* ── Stellar Light Theme ─────────────────────────────── */
+
+[data-theme="stellar-light"] {
+  --background: 0 0% 98%;
+  --foreground: 240 10% 10%;
+  --card: 0 0% 100%;
+  --card-foreground: 240 10% 10%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 240 10% 10%;
+  --primary: 245 80% 55%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 240 5% 94%;
+  --secondary-foreground: 240 10% 10%;
+  --muted: 240 5% 94%;
+  --muted-foreground: 240 5% 45%;
+  --accent: 280 60% 50%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 72% 50%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 240 5% 88%;
+  --input: 240 5% 88%;
+  --ring: 245 80% 55%;
+  --success: 160 60% 38%;
+  --warning: 35 90% 50%;
+  --sidebar: 240 5% 96%;
+  --sidebar-foreground: 240 10% 35%;
+  --sidebar-active: 245 80% 55%;
+}
+
+/* ── Stellar Rose Theme ──────────────────────────────── */
+
+[data-theme="stellar-rose"] {
+  --background: 340 20% 96%;
+  --foreground: 340 15% 15%;
+  --card: 0 0% 100%;
+  --card-foreground: 340 15% 15%;
+  --primary: 340 70% 52%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 340 15% 92%;
+  --secondary-foreground: 340 15% 15%;
+  --muted: 340 15% 92%;
+  --muted-foreground: 340 10% 45%;
+  --accent: 300 50% 45%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 72% 50%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 340 15% 88%;
+  --input: 340 15% 88%;
+  --ring: 340 70% 52%;
+  --success: 160 60% 38%;
+  --warning: 35 90% 50%;
+  --sidebar: 340 20% 94%;
+  --sidebar-foreground: 340 10% 35%;
+  --sidebar-active: 340 70% 52%;
+}
+
+/* ── Stellar OLED Theme ──────────────────────────────── */
+
+[data-theme="stellar-oled"] {
+  --background: 0 0% 0%;
+  --foreground: 0 0% 90%;
+  --card: 0 0% 4%;
+  --card-foreground: 0 0% 90%;
+  --primary: 245 80% 67%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 0 0% 8%;
+  --secondary-foreground: 0 0% 90%;
+  --muted: 0 0% 8%;
+  --muted-foreground: 0 0% 45%;
+  --accent: 280 70% 60%;
+  --accent-foreground: 0 0% 100%;
+  --border: 0 0% 12%;
+  --input: 0 0% 12%;
+  --ring: 245 80% 67%;
+  --sidebar: 0 0% 2%;
+  --sidebar-foreground: 0 0% 65%;
+  --sidebar-active: 245 80% 67%;
+}
+
+/* ── Base Styles ─────────────────────────────────────── */
+
+* {
+  border-color: hsl(var(--border));
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+
+/* ── Scrollbar ───────────────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.3);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.5);
+}
+
+/* ── KaTeX Overrides ─────────────────────────────────── */
+
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.5rem 0;
+}
+
+.katex {
+  font-size: 1.05em;
+}
+
+/* ── Utilities ───────────────────────────────────────── */
+
+.glass {
+  background: hsl(var(--card) / 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid hsl(var(--border) / 0.5);
+}
